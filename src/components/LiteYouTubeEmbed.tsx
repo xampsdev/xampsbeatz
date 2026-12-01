@@ -9,6 +9,7 @@ interface LiteYouTubeEmbedProps {
   clickLabel: string;
   closeLabel: string;
   fallbackImageUrl: string;
+  poster?: string;
 }
 
 export function LiteYouTubeEmbed({
@@ -18,14 +19,17 @@ export function LiteYouTubeEmbed({
   clickLabel,
   closeLabel,
   fallbackImageUrl,
+  poster,
 }: LiteYouTubeEmbedProps) {
   const [isLoaded, setIsLoaded] = useState(false);
-  const [thumbFailed, setThumbFailed] = useState(!videoId);
+  const [thumbFailed, setThumbFailed] = useState(!poster && !videoId);
 
   const thumbnailSrc =
-    !thumbFailed && videoId
-      ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
-      : fallbackImageUrl;
+    !thumbFailed && poster
+      ? poster
+      : !thumbFailed && videoId
+        ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+        : fallbackImageUrl;
 
   const embedSrc = playlistId
     ? `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(playlistId)}&autoplay=1&rel=0`
@@ -64,6 +68,11 @@ export function LiteYouTubeEmbed({
         type="button"
         onClick={() => setIsLoaded(true)}
         aria-label={clickLabel}
+        style={{
+          backgroundImage: `url('${thumbnailSrc}')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
         className="group relative block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-[#FF0000]"
       >
         <img
@@ -71,7 +80,7 @@ export function LiteYouTubeEmbed({
           alt={title}
           referrerPolicy="no-referrer"
           onError={() => setThumbFailed(true)}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20 transition-opacity duration-200" />
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4">

@@ -23,6 +23,7 @@ function PortfolioContent() {
   const aboutReveal = useScrollReveal<HTMLElement>();
 
   const currentYear = new Date().getFullYear();
+  const youtubeCoverBg = `${import.meta.env.BASE_URL}3D_typography_render_of_XAMPSBEATZ_202608241921.jpeg`;
 
   return (
     <div id="top" className="min-h-screen bg-[#09090B] font-sans text-zinc-100">
@@ -43,7 +44,7 @@ function PortfolioContent() {
                 type="button"
                 onClick={() => setLanguage('pt-BR')}
                 aria-pressed={language === 'pt-BR'}
-                className={`rounded-full px-4 py-1.5 font-display text-xs font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap ${
+                className={`rounded-full px-4 py-1.5 font-sans text-xs font-bold transition-all duration-300 cursor-pointer whitespace-nowrap ${
                   language === 'pt-BR'
                     ? 'bg-white text-[#09090B]'
                     : 'text-zinc-400 hover:text-white'
@@ -55,7 +56,7 @@ function PortfolioContent() {
                 type="button"
                 onClick={() => setLanguage('en')}
                 aria-pressed={language === 'en'}
-                className={`rounded-full px-4 py-1.5 font-display text-xs font-semibold transition-all duration-300 cursor-pointer whitespace-nowrap ${
+                className={`rounded-full px-4 py-1.5 font-sans text-xs font-bold transition-all duration-300 cursor-pointer whitespace-nowrap ${
                   language === 'en'
                     ? 'bg-white text-[#09090B]'
                     : 'text-zinc-400 hover:text-white'
@@ -89,13 +90,44 @@ function PortfolioContent() {
             <p className="mt-4 max-w-xl text-sm sm:text-base text-zinc-400 leading-relaxed">
               {t.hero.subtitle}
             </p>
+
+            {/* Standardized Dual Brand-Liquid Pill CTA Row */}
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mt-6 w-full sm:w-auto">
+              <a
+                href={SOUNDCLOUD_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative overflow-hidden rounded-full border border-white/20 w-full sm:w-[280px] h-[56px] flex items-center justify-center transition-all duration-300 ease-out hover:border-transparent whitespace-nowrap"
+              >
+                <span className="absolute inset-0 translate-y-full bg-[#FF5500] transition-transform duration-300 ease-out group-hover:translate-y-0" />
+                <span className="relative z-10 inline-flex items-center gap-2 font-sans text-sm font-bold uppercase tracking-wide text-zinc-100 transition-colors duration-300 group-hover:text-white">
+                  <SoundCloudIcon className="h-4 w-4" />
+                  <span>
+                    {language === 'pt-BR' ? 'OUVIR NO SOUNDCLOUD' : 'LISTEN ON SOUNDCLOUD'}
+                  </span>
+                </span>
+              </a>
+
+              <a
+                href={YOUTUBE_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative overflow-hidden rounded-full border border-white/20 w-full sm:w-[280px] h-[56px] flex items-center justify-center transition-all duration-300 ease-out hover:border-transparent whitespace-nowrap"
+              >
+                <span className="absolute inset-0 translate-y-full bg-[#FF0000] transition-transform duration-300 ease-out group-hover:translate-y-0" />
+                <span className="relative z-10 inline-flex items-center gap-2 font-sans text-sm font-bold uppercase tracking-wide text-zinc-100 transition-colors duration-300 group-hover:text-white">
+                  <YouTubeIcon className="h-4 w-4" />
+                  <span>{t.playlists.watchChannel}</span>
+                </span>
+              </a>
+            </div>
           </div>
         </section>
 
         {/* SECTION 2: Main Visualizer / YouTube Highlight */}
         <section id="playlists" className="mx-auto w-full max-w-5xl px-4 py-12">
-          <div className="rounded-3xl border border-white/5 bg-white/[0.02] p-6 sm:p-8 shadow-[0_0_40px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-out hover:-translate-y-1">
-            <div className="flex flex-wrap items-center justify-between gap-6">
+          <div className="bg-[#09090B] border border-white/5 rounded-3xl relative overflow-hidden p-6 sm:p-8 shadow-[0_0_40px_rgba(0,0,0,0.5)] backdrop-blur-md transition-transform duration-500 ease-out hover:-translate-y-1">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-3">
                   <YouTubeIcon className="h-5 w-5 text-white" />
@@ -108,20 +140,15 @@ function PortfolioContent() {
                 </p>
               </div>
 
-              <div className="flex w-full sm:w-auto flex-col sm:flex-row gap-4">
-                <a
-                  href={YOUTUBE_PROFILE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative overflow-hidden rounded-full border border-white/20 w-full sm:w-72 h-14 flex items-center justify-center transition-all duration-300 ease-out hover:border-transparent whitespace-nowrap"
-                >
-                  <span className="absolute inset-0 translate-y-full bg-[#FF0000] transition-transform duration-300 ease-out group-hover:translate-y-0" />
-                  <span className="relative z-10 inline-flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors duration-300 group-hover:text-white">
-                    <span>{t.playlists.watchChannel}</span>
-                    <ArrowDownRight className="h-4 w-4" />
-                  </span>
-                </a>
-              </div>
+              <a
+                href={YOUTUBE_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 font-sans text-xs font-bold text-zinc-200 transition-colors duration-200 hover:border-[#FF0000] hover:bg-[#FF0000] hover:text-white whitespace-nowrap"
+              >
+                <span>@xampsbeatz</span>
+                <ArrowDownRight className="h-3.5 w-3.5" />
+              </a>
             </div>
 
             <div className="mt-8 fluid-yt-frame">
@@ -132,6 +159,7 @@ function PortfolioContent() {
                 clickLabel={t.playlists.liteClickToLoad}
                 closeLabel={t.playlists.closeEmbed}
                 fallbackImageUrl={YOUTUBE_FALLBACK_COVER}
+                poster={youtubeCoverBg}
               />
             </div>
           </div>
@@ -147,8 +175,8 @@ function PortfolioContent() {
         >
           <div className="flex flex-col gap-12">
             {/* SoundCloud On-Demand Embed Fluid Container */}
-            <div className="flex flex-col justify-between rounded-3xl border border-white/5 bg-white/[0.02] p-6 sm:p-8 shadow-[0_0_40px_rgba(0,0,0,0.5)] transition-transform duration-500 ease-out hover:-translate-y-1">
-              <div className="flex flex-wrap items-center justify-between gap-6">
+            <div className="bg-[#09090B] border border-white/5 rounded-3xl relative overflow-hidden flex flex-col justify-between p-6 sm:p-8 shadow-[0_0_40px_rgba(0,0,0,0.5)] backdrop-blur-md transition-transform duration-500 ease-out hover:-translate-y-1">
+              <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-3">
                     <SoundCloudIcon className="h-5 w-5 text-white" />
@@ -161,20 +189,15 @@ function PortfolioContent() {
                   </p>
                 </div>
 
-                <div className="flex w-full sm:w-auto flex-col sm:flex-row gap-4">
-                  <a
-                    href={SOUNDCLOUD_PROFILE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative overflow-hidden rounded-full border border-white/20 w-full sm:w-72 h-14 flex items-center justify-center transition-all duration-300 ease-out hover:border-transparent whitespace-nowrap"
-                  >
-                    <span className="absolute inset-0 translate-y-full bg-[#FF5500] transition-transform duration-300 ease-out group-hover:translate-y-0" />
-                    <span className="relative z-10 inline-flex items-center gap-2 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors duration-300 group-hover:text-white">
-                      <span>{language === 'pt-BR' ? 'Ouvir no SoundCloud' : 'Listen on SoundCloud'}</span>
-                      <ArrowDownRight className="h-4 w-4" />
-                    </span>
-                  </a>
-                </div>
+                <a
+                  href={SOUNDCLOUD_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.03] px-4 py-2 font-sans text-xs font-bold text-zinc-200 transition-colors duration-200 hover:border-[#FF5500] hover:bg-[#FF5500] hover:text-white whitespace-nowrap"
+                >
+                  <span>@xampsbeatz</span>
+                  <ArrowDownRight className="h-3.5 w-3.5" />
+                </a>
               </div>
 
               <div className="mt-8">
@@ -187,7 +210,7 @@ function PortfolioContent() {
                         className="group relative inline-flex items-center overflow-hidden rounded-full border border-white/20 px-6 py-2 transition-all duration-300 ease-out hover:border-transparent cursor-pointer"
                       >
                         <span className="absolute inset-0 translate-y-full bg-[#FF5500] transition-transform duration-300 ease-out group-hover:translate-y-0" />
-                        <span className="relative z-10 inline-flex items-center gap-1.5 font-display text-xs font-bold text-white transition-colors duration-300 group-hover:text-white">
+                        <span className="relative z-10 inline-flex items-center gap-1.5 font-sans text-xs font-bold text-zinc-100 transition-colors duration-300 group-hover:text-white">
                           <X className="h-3.5 w-3.5" />
                           <span>{t.playlists.closeEmbed}</span>
                         </span>
@@ -211,10 +234,10 @@ function PortfolioContent() {
                     <button
                       type="button"
                       onClick={() => setShowSoundCloudEmbed(true)}
-                      className="group relative overflow-hidden rounded-full border border-white/20 w-full sm:w-72 h-14 flex items-center justify-center transition-all duration-300 ease-out hover:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500] cursor-pointer whitespace-nowrap"
+                      className="group relative overflow-hidden rounded-full border border-white/20 w-full sm:w-[280px] h-[56px] flex items-center justify-center transition-all duration-300 ease-out hover:border-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5500] cursor-pointer whitespace-nowrap"
                     >
                       <span className="absolute inset-0 translate-y-full bg-[#FF5500] transition-transform duration-300 ease-out group-hover:translate-y-0" />
-                      <span className="relative z-10 inline-flex items-center gap-2.5 font-display text-sm font-bold text-white transition-colors duration-300 group-hover:text-white">
+                      <span className="relative z-10 inline-flex items-center gap-2.5 font-sans text-sm font-bold text-zinc-100 transition-colors duration-300 group-hover:text-white">
                         <SoundCloudIcon className="h-4 w-4" />
                         <span>{t.playlists.loadSoundCloud}</span>
                       </span>
